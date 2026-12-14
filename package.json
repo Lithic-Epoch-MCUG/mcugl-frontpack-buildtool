@@ -1,6 +1,6 @@
 {
   "name": "@mcugl/frontpack-buildtool",
-  "version": "0.1.2",
+  "version": "0.1.4",
   "description": "Scaffold, run and package third-party frontends for MCUGL Launcher (.mcuglf).",
   "license": "MIT",
   "type": "module",
@@ -12,7 +12,7 @@
     "mcugl-buildtool": "./bin/mcugl-buildtool.mjs"
   },
   "dependencies": {
-    "@mcugl/frontpack-sdk": "^0.1.2"
+    "@mcugl/frontpack-sdk": "^0.1.4"
   },
   "files": [
     "bin",

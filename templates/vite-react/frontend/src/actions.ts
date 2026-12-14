@@ -40,7 +40,7 @@ export interface Action {
   group: GroupId;
   title: string;
   note?: string;
-  /** Host management command: not part of the 73 kernel methods. */
+  /** Host management command: not part of the 77 kernel methods. */
   host?: boolean;
   fields: ActionField[];
 }
@@ -56,7 +56,7 @@ export const GROUPS: { id: GroupId; label: string; hint: string }[] = [
   {
     id: "frontends",
     label: "前端",
-    hint: "宿主管理接口，不属于 73 个内核方法",
+    hint: "宿主管理接口，不属于 77 个内核方法",
   },
 ];
 
@@ -347,6 +347,44 @@ export const ACTIONS: Action[] = [
       text("account", "account（可选）"),
       text("password", "password（可选）"),
     ],
+  },
+  {
+    id: "list_login_sources",
+    command: "list_login_sources",
+    group: "accounts",
+    title: "列出第三方登录来源",
+    fields: [],
+  },
+  {
+    id: "add_login_source",
+    command: "add_login_source",
+    group: "accounts",
+    title: "新增第三方登录来源",
+    fields: [
+      text("name", "name", "LittleSkin"),
+      text("apiUrl", "apiUrl", "https://littleskin.cn/api/yggdrasil"),
+      text("authType", "authType", "yggdrasil"),
+      json("preset", "preset（可选）", '{"clientId":""}'),
+    ],
+  },
+  {
+    id: "update_login_source",
+    command: "update_login_source",
+    group: "accounts",
+    title: "更新第三方登录来源",
+    fields: [
+      text("id", "id"),
+      text("name", "name（可选）"),
+      text("apiUrl", "apiUrl（可选）"),
+      json("preset", "preset（可选）", '{"clientId":""}'),
+    ],
+  },
+  {
+    id: "remove_login_source",
+    command: "remove_login_source",
+    group: "accounts",
+    title: "删除第三方登录来源",
+    fields: [text("id", "id")],
   },
   {
     id: "get_login_session",

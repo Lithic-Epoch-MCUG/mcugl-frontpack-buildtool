@@ -41,3 +41,37 @@ export function manifest() {
 export function overview() {
   return call("get_overview");
 }
+
+/** 宿主通过 `window.__MCUGL_LIQUID_GLASS__` 注入的 `liquid-rust` WebGPU 运行时信息。 */
+export function liquidGlassRuntime() {
+  const info = globalThis.__MCUGL_LIQUID_GLASS__;
+  if (!info || typeof info.moduleUrl !== "string" || typeof info.wasmUrl !== "string") {
+    return null;
+  }
+  return info;
+}
+
+export function isLiquidGlassAvailable() {
+  return Boolean(globalThis.navigator?.gpu) && liquidGlassRuntime() !== null;
+}
+
+let liquidGlassPromise = null;
+
+/** 加载宿主提供的 `liquid-rust` GPU (WebGPU/WASM) 引擎，返回 `{ LiquidGlass }`。 */
+export async function loadLiquidGlass() {
+  const runtime = liquidGlassRuntime();
+  if (!runtime || !globalThis.navigator?.gpu) {
+    throw new Error("宿主 liquid-rust WebGPU 运行时不可用。");
+  }
+  if (!liquidGlassPromise) {
+    liquidGlassPromise = (async () => {
+      const mod = await import(/* @vite-ignore */ runtime.moduleUrl);
+      await mod.default(runtime.wasmUrl);
+      return mod;
+    })().catch((error) => {
+      liquidGlassPromise = null;
+      throw error;
+    });
+  }
+  return liquidGlassPromise;
+}

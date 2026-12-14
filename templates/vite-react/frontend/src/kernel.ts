@@ -6,13 +6,35 @@
 
 import {
   createKernel,
+  createLiquidGlassSurface,
+  isLiquidGlassAvailable,
   KernelError,
+  liquidGlassRuntime,
+  loadLiquidGlassEngine,
+  renderBackgroundToBitmap,
   type CommandName,
   type FrontendInfo,
   type KernelManifest,
+  type LiquidGlassAppearance,
+  type LiquidGlassRuntimeInfo,
+  type LiquidGlassSurface,
 } from "@mcugl/frontpack-sdk";
 
-export type { CommandName, FrontendInfo, KernelManifest };
+export {
+  createLiquidGlassSurface,
+  isLiquidGlassAvailable,
+  liquidGlassRuntime,
+  loadLiquidGlassEngine,
+  renderBackgroundToBitmap,
+};
+export type {
+  CommandName,
+  FrontendInfo,
+  KernelManifest,
+  LiquidGlassAppearance,
+  LiquidGlassRuntimeInfo,
+  LiquidGlassSurface,
+};
 
 export interface ApiErrorBody {
   code: string;
