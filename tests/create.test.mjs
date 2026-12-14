@@ -333,7 +333,7 @@ test("--layout simple 生成 vite-react-simple 工程", () => {
   assert.match(badLayout.stderr, /Unknown layout/);
 });
 
-test("vite-react-simple 的命令页覆盖全部 72 个内核方法", async () => {
+test("vite-react-simple 的命令页覆盖全部 73 个内核方法", async () => {
   const kernel = readFileSync(
     join(packageRoot, "templates", "vite-react-simple", "frontend", "src", "kernel.ts"),
     "utf8",
@@ -362,11 +362,11 @@ test("vite-react 模板覆盖全部内核方法与宿主命令", () => {
   );
   const commands = [...actions.matchAll(/command: "([a-z_]+)"/g)].map((match) => match[1]);
   assert.equal(new Set(commands).size, commands.length, "命令不应重复");
-  assert.equal(commands.length, 76);
+  assert.equal(commands.length, 77);
 
   const host = ["install_frontend", "list_frontends", "remove_frontend", "use_frontend"];
   const kernel = commands.filter((command) => !host.includes(command));
-  // mcugl.kernel/v1 的 72 个方法；内核新增方法时同步更新 actions.ts 与这个数字。
-  assert.equal(kernel.length, 72);
+  // mcugl.kernel/v1 的 73 个方法；内核新增方法时同步更新 actions.ts 与这个数字。
+  assert.equal(kernel.length, 73);
   assert.equal(host.length, 4);
 });

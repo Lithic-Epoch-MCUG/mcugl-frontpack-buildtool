@@ -40,7 +40,7 @@ export interface Action {
   group: GroupId;
   title: string;
   note?: string;
-  /** Host management command: not part of the 72 kernel methods. */
+  /** Host management command: not part of the 73 kernel methods. */
   host?: boolean;
   fields: ActionField[];
 }
@@ -56,7 +56,7 @@ export const GROUPS: { id: GroupId; label: string; hint: string }[] = [
   {
     id: "frontends",
     label: "前端",
-    hint: "宿主管理接口，不属于 72 个内核方法",
+    hint: "宿主管理接口，不属于 73 个内核方法",
   },
 ];
 
@@ -331,6 +331,22 @@ export const ACTIONS: Action[] = [
     group: "accounts",
     title: "开始登录",
     fields: [text("provider", "provider", "microsoft"), text("account", "account（可选）"), text("password", "password（可选）")],
+  },
+  {
+    id: "start_third_party_login",
+    command: "start_third_party_login",
+    group: "accounts",
+    title: "开始第三方登录",
+    note: "支持 Yggdrasil / OAuth 第三方认证源。",
+    fields: [
+      json(
+        "source",
+        "source",
+        '{"name":"LittleSkin","apiUrl":"https://littleskin.cn/api/yggdrasil","authType":"yggdrasil"}',
+      ),
+      text("account", "account（可选）"),
+      text("password", "password（可选）"),
+    ],
   },
   {
     id: "get_login_session",

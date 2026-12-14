@@ -35,7 +35,7 @@ The directory root must contain frontend.json:
 
 Output defaults to dist-frontends/<identifier>-<version>.mcuglf.
 
-Parity check: a distributable frontend must cover all 72 kernel methods in
+Parity check: a distributable frontend must cover all 73 kernel methods in
 kernel-methods.json (host management commands excluded). Packing fails when
 methods are missing; --allow-incomplete is only for preview builds.`,
     errOutPath: "--out needs an output path",
@@ -82,7 +82,7 @@ methods are missing; --allow-incomplete is only for preview builds.`,
 
 输出默认写到 dist-frontends/<identifier>-<version>.mcuglf。
 
-功能对等检查：分发级前端必须覆盖 kernel-methods.json 里的全部 72 个内核方法
+功能对等检查：分发级前端必须覆盖 kernel-methods.json 里的全部 73 个内核方法
 （前端管理命令除外）。缺少方法时打包会失败；--allow-incomplete 仅用于预览版。`,
     errOutPath: "--out 后面需要一个输出路径",
     errNeedDir: "需要一个前端目录。",
